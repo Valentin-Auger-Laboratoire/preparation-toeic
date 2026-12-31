@@ -36,7 +36,8 @@ h1{font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;co
 .go{display:inline-block;margin-top:34px;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:6px;padding:14px 26px;background:var(--bg)}
 .go:hover{background:var(--ink);color:var(--bg)}
 .go:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.bas{margin-top:30px;font-size:13px;color:var(--grey);max-width:420px;line-height:1.6}
+.bas{margin-top:30px;font-size:14px;color:var(--grey);max-width:430px;line-height:1.6;min-height:22px}
+.bas b{color:var(--ink);font-weight:700}
 .boutons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
 .go{margin-top:0}
 @media (max-width:560px){
@@ -59,7 +60,7 @@ h1{font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;co
     <a class="go" href="ressources.html">Ressources</a>
   </p>
 
-  <p class="bas">La date vient de l'emploi du temps de la promotion, qui était encore en cours de construction.</p>
+  <p class="bas" id="bas"></p>
 
 <script src="compte.js"></script>
 </body>

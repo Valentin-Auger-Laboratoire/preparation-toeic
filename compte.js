@@ -3,6 +3,39 @@
 /* La seule ligne à changer si l'emploi du temps bouge. */
 var EXAM = new Date("2027-05-05T14:00:00+02:00");
 
+/* Les dates limites des TOEIC blancs. Les mêmes que dans plan.js. */
+var BLANCS = [
+  { n: 1, d: new Date("2026-10-24T23:59:00+02:00") },
+  { n: 2, d: new Date("2026-11-24T23:59:00+01:00") },
+  { n: 3, d: new Date("2026-12-23T23:59:00+01:00") },
+  { n: 4, d: new Date("2027-01-24T23:59:00+01:00") },
+  { n: 5, d: new Date("2027-02-24T23:59:00+01:00") }
+];
+
+var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin",
+            "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+
+/* La ligne du bas : la prochaine échéance, pas un avertissement. */
+function majBas() {
+  var el = document.getElementById("bas");
+  if (!el) { return; }
+  var now = new Date();
+  var suivant = null;
+  for (var i = 0; i < BLANCS.length; i++) {
+    if (BLANCS[i].d > now) { suivant = BLANCS[i]; break; }
+  }
+  if (!suivant) {
+    el.innerHTML = "Les cinq TOEIC blancs sont derrière. Il ne reste que l\u0027épreuve.";
+    return;
+  }
+  var jours = Math.ceil((suivant.d - now) / 86400000);
+  var jour = suivant.d.getDate();
+  var date = (jour === 1 ? "1er" : jour) + " " + MOIS[suivant.d.getMonth()];
+  el.innerHTML = "Prochaine échéance, le TOEIC blanc n\u00ba" + suivant.n + " \u00e0 rendre le "
+    + date + ". <b>" + jours + (jours > 1 ? " jours" : " jour") + "</b>.";
+}
+
+
 var MS = 1000, MIN = 60 * MS, H = 60 * MIN, J = 24 * H;
 
 function deuxChiffres(n) { return n < 10 ? "0" + n : String(n); }
@@ -72,4 +105,6 @@ function dessine() {
 document.getElementById("date").textContent =
   EXAM.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 dessine();
+majBas();
 window.setInterval(dessine, 1000);
+window.setInterval(majBas, 60000);
