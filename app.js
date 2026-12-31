@@ -40,7 +40,8 @@ function jourTexte(d) {
 }
 
 function courtTexte(d) {
-  return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  var jour = d.getDate() === 1 ? "1er" : String(d.getDate());
+  return jour + " " + d.toLocaleDateString("fr-FR", { month: "long" });
 }
 
 function accord(n, singulier, pluriel) {
@@ -187,7 +188,7 @@ function majProgramme() {
       : "Séances " + numero + " à " + (numero + seances - 1);
     numero += seances;
 
-    lignes.push('<tr><td>' + etiquette + "</td><td>Semaine du " + courtTexte(debut) + "</td><td>" + texte + "</td></tr>");
+    lignes.push('<tr><td class="s">' + etiquette + "</td><td>Semaine du " + courtTexte(debut) + "</td><td>" + texte + "</td></tr>");
     debut = fin;
   }
 
