@@ -3,162 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Compte à rebours du TOEIC</title>
-<meta name="description" content="La date de mon TOEIC, le temps qu'il reste, les échéances des TOEIC blancs et un programme de révision qui s'adapte aux heures disponibles.">
+<meta name="description" content="Le temps qu'il reste avant l'épreuve du TOEIC, mois, jours, heures, minutes et secondes.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<meta name="robots" content="index, follow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231d5b45' stroke-width='5' stroke-linecap='round'%3E%3Ccircle cx='32' cy='32' r='22'/%3E%3Cpath d='M32 18 L32 33 L43 39'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c62828' stroke-width='6' stroke-linecap='round'%3E%3Ccircle cx='32' cy='34' r='24'/%3E%3Cpath d='M32 20 L32 35 L43 41'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-wght-normal.woff2") format("woff2-variations");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif-4-latin-ext-wght-normal.woff2") format("woff2-variations");font-weight:200 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{
-  --paper:#ffffff; --soft:#f4f5f7; --ink:#15181d; --muted:#5c6470; --line:#e2e5ea;
-  --accent:#1d5b45; --accent-soft:#eef5f1;
-  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:#ffffff; --ink:#1b1b1b; --grey:#6b6b6b; --faint:#e6e6e6; --hot:#c62828;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.62;-webkit-font-smoothing:antialiased}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;text-align:center}
 
-header.top{padding:48px 0 0}
-.who{font-family:var(--sans);font-size:15px;color:var(--muted);margin:0 0 30px;display:flex;align-items:center;gap:9px}
-.who svg{color:var(--accent);flex:none}
-.who b{color:var(--ink);font-weight:700}
-h1{font-size:34px;line-height:1.2;letter-spacing:-.4px;margin:0 0 4px;font-weight:700}
-.when{font-family:var(--sans);font-size:19px;color:var(--muted);margin:0}
-.when b{color:var(--ink);font-weight:600}
+.top{font-size:17px;color:var(--grey);letter-spacing:.2px}
+.top b{color:var(--ink);font-weight:600}
+h1{font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--hot);margin-bottom:10px}
 
-.count{margin:34px 0 0;padding:30px 0 32px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
-.big{margin:0;font-size:clamp(64px,19vw,132px);line-height:.92;letter-spacing:-3px;font-weight:700;font-variant-numeric:tabular-nums}
-.big .u{font-size:clamp(22px,5vw,34px);letter-spacing:-.5px;color:var(--muted);margin-left:10px}
-.sub{font-family:var(--sans);font-size:16px;color:var(--muted);margin:14px 0 0}
-.clock{font-family:var(--sans);font-size:15px;color:var(--muted);margin:4px 0 0;font-variant-numeric:tabular-nums}
+.clock{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:30px 0 6px;max-width:100%}
+.seg{display:flex;flex-direction:column;align-items:center;padding:0 clamp(4px,1.6vw,16px)}
+.num{font-size:clamp(50px,15.5vw,132px);line-height:.94;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.lab{font-size:clamp(10px,2.4vw,15px);letter-spacing:1.6px;text-transform:uppercase;color:var(--grey);margin-top:10px}
+.sep{font-size:clamp(38px,11vw,96px);line-height:1.1;font-weight:800;color:var(--faint);padding-top:2px}
+.seg.last .num{color:var(--hot)}
 
-section{margin-top:52px}
-h2{font-size:25px;line-height:1.26;letter-spacing:-.3px;margin:0 0 12px;font-weight:700}
-h3{font-size:19px;margin:26px 0 6px;font-weight:600}
-p{margin:0 0 14px}
-.lede{color:var(--muted)}
-
-.tablewrap{overflow-x:auto;margin:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:15px}
-th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:none}
-th{font-weight:700}
-td.s{white-space:nowrap}
-td.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
-th.n{text-align:right;padding-right:0}
-.done{color:var(--muted)}
-.done td{color:var(--muted)}
-.next td{font-weight:600}
-.tag{font-family:var(--sans);font-size:13px;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:3px;white-space:nowrap}
-
-.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:16px;margin:18px 0 6px;padding:16px;background:var(--soft)}
-.ctl label{color:var(--muted)}
-.steps{display:flex;align-items:center;gap:8px}
-button{font:inherit;font-family:var(--sans);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;width:38px;height:38px;cursor:pointer;line-height:1}
-button:hover{border-color:var(--ink)}
-#hv{min-width:92px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-
-ul,ol{margin:0 0 14px;padding-left:22px}
-li{margin:7px 0}
-.note{background:var(--soft);padding:16px 18px;margin:18px 0}
-.note p:last-child{margin-bottom:0}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--sans);font-size:14px;color:var(--muted)}
-footer p{margin:0 0 6px}
+.sous{font-size:16px;color:var(--grey);margin-top:22px}
+.go{display:inline-block;margin-top:34px;font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:6px;padding:14px 26px;background:var(--bg)}
+.go:hover{background:var(--ink);color:var(--bg)}
+.go:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.bas{margin-top:30px;font-size:13px;color:var(--grey);max-width:420px;line-height:1.6}
+.lab .court{display:none}
 @media (max-width:560px){
-  body{font-size:17px}
-  header.top{padding-top:34px}
-  h1{font-size:28px}
-  .big{letter-spacing:-2px}
+  .num{font-size:clamp(34px,11.2vw,56px)}
+  .sep{font-size:clamp(26px,8vw,40px)}
+  .seg{padding:0 clamp(3px,1vw,8px)}
+  .lab{letter-spacing:.8px;font-size:11px}
+  .lab .long{display:none}
+  .lab .court{display:inline}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+  <h1>TOEIC</h1>
+  <p class="top">Épreuve le <b id="date">mercredi 5 mai 2027</b>, de 14&nbsp;h à 18&nbsp;h.</p>
 
-  <header class="top">
-    <p class="who"><svg width="22" height="22" viewBox="0 0 64 64" role="img" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><path d="M32 18 L32 33 L43 39"/></g></svg><b>Valentin Auger</b>&nbsp;— préparation au TOEIC</p>
-    <h1>Compte à rebours du TOEIC</h1>
-    <p class="when">Épreuve le <b id="when-date">mercredi 5 mai 2027</b>, de 14&nbsp;h à 18&nbsp;h.</p>
+  <div class="clock" id="clock" role="timer" aria-live="off" aria-label="Temps restant avant l'épreuve"></div>
+  <p class="sous" id="sous"></p>
 
-    <div class="count">
-      <p class="big"><span id="days">—</span><span class="u" id="unit">jours</span></p>
-      <p class="sub" id="human">Chargement.</p>
-      <p class="clock" id="clock"></p>
-    </div>
-  </header>
+  <a class="go" href="preparation.html">Ce qu'il me reste à faire</a>
 
-  <section id="blancs">
-    <h2>Les TOEIC blancs à rendre</h2>
-    <p class="lede">Cinq tests d'entraînement sur Global&nbsp;Exam, avec une date limite chacun. Deux heures d'affilée, sans interruption, dans des conditions proches de l'examen. On peut les refaire, mais c'est la première note qui est gardée.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th scope="col">Test</th><th scope="col">Date limite</th><th scope="col" class="n">Reste</th></tr></thead>
-        <tbody id="blancs-rows"></tbody>
-      </table>
-    </div>
-    <div class="note">
-      <p>La moyenne de ces cinq tests compte dans le contrôle continu, pour une note d'oral et une note d'écrit. Chaque test non fait retire deux points à l'oral et deux points à l'écrit.</p>
-    </div>
-  </section>
+  <p class="bas">La date vient de l'emploi du temps de la promotion, qui était encore en cours de construction.</p>
 
-  <section id="programme">
-    <h2>Mon programme d'ici l'épreuve</h2>
-    <p class="lede">Le nombre d'heures par semaine change selon les cours qui tombent. Je le règle ici, et le programme se recalcule.</p>
-
-    <div class="ctl">
-      <label for="minus">Heures de travail par semaine</label>
-      <span class="steps">
-        <button id="minus" type="button" aria-label="Une heure de moins">&minus;</button>
-        <span id="hv" aria-live="polite">3 h</span>
-        <button id="plus" type="button" aria-label="Une heure de plus">+</button>
-      </span>
-    </div>
-    <p class="sub" id="budget"></p>
-
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th scope="col">Séance</th><th scope="col">Semaine</th><th scope="col">À travailler</th></tr></thead>
-        <tbody id="plan-rows"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <section id="epreuve">
-    <h2>Ce qu'il y a dans l'épreuve</h2>
-    <p>Le TOEIC Listening and Reading tient en 200 questions à choix multiple, réparties en deux sections de 100. L'écoute dure environ 45 minutes, la lecture 75 minutes. Le score va de 10 à 990. En comptant l'administratif sur place, il faut prévoir à peu près deux heures et demie.</p>
-    <div class="tablewrap">
-      <table>
-        <thead><tr><th scope="col">Partie</th><th scope="col">Ce que c'est</th><th scope="col" class="n">Questions</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Des photos à décrire</td><td class="n">6</td></tr>
-          <tr><td>2</td><td>Une question, trois réponses possibles</td><td class="n">25</td></tr>
-          <tr><td>3</td><td>Des conversations</td><td class="n">39</td></tr>
-          <tr><td>4</td><td>Des exposés courts</td><td class="n">30</td></tr>
-          <tr><td>5</td><td>Des phrases à compléter</td><td class="n">30</td></tr>
-          <tr><td>6</td><td>Des textes à compléter</td><td class="n">16</td></tr>
-          <tr><td>7</td><td>Des textes à lire et à comprendre</td><td class="n">54</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>Où se joue le score</h3>
-    <p>Les parties 3 et 4 pèsent 69 des 100 questions d'écoute. La partie 7 pèse à elle seule 54 questions, plus du quart du test. Les parties 1 et 6 pèsent 22 questions à elles deux. L'ordre des priorités se lit dans ces chiffres.</p>
-  </section>
-
-  <footer>
-    <p>Page personnelle. La date vient de l'emploi du temps de la promotion, qui était encore en cours de construction&nbsp;: à revérifier avant de s'y fier.</p>
-    <p>Les chiffres du format de l'épreuve viennent de la documentation officielle du test.</p>
-  </footer>
-
-</div>
-<script src="app.js"></script>
+<script src="compte.js"></script>
 </body>
 </html>

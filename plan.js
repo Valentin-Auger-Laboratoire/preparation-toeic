@@ -48,55 +48,25 @@ function accord(n, singulier, pluriel) {
   return n + " " + (Math.abs(n) >= 2 ? pluriel : singulier);
 }
 
-/* ---- le compte à rebours ---- */
+/* ---- le rappel en haut de page ---- */
 
-function majCompte() {
+function majRappel() {
   var now = new Date();
+  var el = document.getElementById("reste");
   var reste = EXAM - now;
-  var elDays = document.getElementById("days");
-  var elUnit = document.getElementById("unit");
-  var elHuman = document.getElementById("human");
-  var elClock = document.getElementById("clock");
-
-  if (reste <= 0) {
-    elDays.textContent = "0";
-    elUnit.textContent = "jour";
-    elHuman.textContent = "L'épreuve a eu lieu.";
-    elClock.textContent = "";
-    return;
-  }
-
+  if (reste <= 0) { el.textContent = "L'épreuve a eu lieu."; return; }
   var jours = Math.floor(reste / MS_JOUR);
-  elDays.textContent = jours;
-  elUnit.textContent = jours >= 2 ? "jours" : "jour";
-
-  /* mois et jours, comptés sur le calendrier et non en moyenne */
-  var curseur = new Date(now.getTime());
-  var mois = 0;
-  while (true) {
-    var essai = new Date(curseur.getTime());
-    essai.setMonth(essai.getMonth() + 1);
-    if (essai > EXAM) break;
-    curseur = essai;
-    mois++;
-  }
-  var joursRestants = Math.floor((EXAM - curseur) / MS_JOUR);
-  var bouts = [];
-  if (mois > 0) bouts.push(accord(mois, "mois", "mois"));
-  if (joursRestants > 0) bouts.push(accord(joursRestants, "jour", "jours"));
-  var human = bouts.length ? bouts.join(" et ") : "moins d'un jour";
-  elHuman.textContent = "Soit " + human + ".";
-
   var h = Math.floor((reste % MS_JOUR) / 3600000);
   var m = Math.floor((reste % 3600000) / 60000);
   var s = Math.floor((reste % 60000) / 1000);
-  elClock.textContent = "Plus " + h + "\u00a0h " + String(m).padStart(2, "0") + "\u00a0min " + String(s).padStart(2, "0") + "\u00a0s.";
+  el.textContent = "Il reste " + accord(jours, "jour", "jours") + ", " + h + "\u00a0h "
+    + String(m).padStart(2, "0") + "\u00a0min " + String(s).padStart(2, "0") + "\u00a0s.";
 }
 
 /* ---- les TOEIC blancs ---- */
 
 function remplirBlancs() {
-  var corps = document.getElementById("blancs-rows");
+  var corps = document.getElementById("blancs");
   var now = new Date();
   var premierAVenir = true;
   var html = "";
@@ -149,7 +119,7 @@ function majProgramme() {
 
   var now = new Date();
   var debut = lundiDe(now);
-  var corps = document.getElementById("plan-rows");
+  var corps = document.getElementById("plan");
 
   if (EXAM <= now) {
     corps.innerHTML = '<tr><td colspan="3">L\u0027épreuve est passée.</td></tr>';
@@ -208,9 +178,9 @@ function majProgramme() {
 
 /* ---- mise en route ---- */
 
-document.getElementById("when-date").textContent = jourTexte(EXAM);
-majCompte();
-window.setInterval(majCompte, 1000);
+document.getElementById("date").textContent = jourTexte(EXAM);
+majRappel();
+window.setInterval(majRappel, 1000);
 remplirBlancs();
 lireHeures();
 majProgramme();

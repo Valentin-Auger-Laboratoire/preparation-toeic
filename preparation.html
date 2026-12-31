@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Ce qu'il me reste à faire avant le TOEIC</title>
+<meta name="description" content="Les échéances des TOEIC blancs, un programme de révision qui s'adapte aux heures disponibles, et le format de l'épreuve.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c62828' stroke-width='6' stroke-linecap='round'%3E%3Ccircle cx='32' cy='34' r='24'/%3E%3Cpath d='M32 20 L32 35 L43 41'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1b1b1b; --grey:#6b6b6b; --faint:#e6e6e6; --soft:#f6f6f6; --hot:#c62828;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:30px 16px 70px}
+a{color:var(--hot)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+.back{display:inline-block;font-size:15px;font-weight:600;color:var(--grey);text-decoration:none;margin-bottom:26px}
+.back:hover{color:var(--ink)}
+h1{font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.soush1{color:var(--grey);margin-bottom:6px}
+.rappel{font-size:15px;color:var(--grey);border-left:0;margin-top:14px}
+.rappel b{color:var(--hot);font-weight:700}
+
+section{margin-top:44px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:10px}
+h3{font-size:17px;font-weight:700;margin:24px 0 6px}
+p{margin-bottom:13px}
+.grey{color:var(--grey)}
+
+.tw{overflow-x:auto;margin:16px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--faint);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{font-weight:700}
+td.s{white-space:nowrap}
+td.n,th.n{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.done td{color:var(--grey)}
+tr.next td{font-weight:700}
+.tag{color:#fff;background:var(--hot);padding:2px 8px;border-radius:3px;font-size:13px;font-weight:700;white-space:nowrap}
+
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 6px;padding:16px;background:var(--soft);border-radius:6px}
+.ctl label{color:var(--grey)}
+button{font:inherit;font-weight:700;background:var(--bg);color:var(--ink);border:2px solid var(--faint);border-radius:5px;width:40px;height:40px;cursor:pointer;line-height:1}
+button:hover{border-color:var(--ink)}
+#hv{min-width:70px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+
+.encadre{background:var(--soft);border-radius:6px;padding:16px 18px;margin:16px 0}
+.encadre p:last-child{margin-bottom:0}
+ul{margin:0 0 13px;padding-left:20px}
+li{margin:6px 0}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--faint);font-size:13px;color:var(--grey)}
+@media (max-width:560px){ h1{font-size:25px} body{font-size:16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="index.html">&larr; Le compte à rebours</a>
+
+  <h1>Ce qu'il me reste à faire</h1>
+  <p class="soush1">Épreuve le <b id="date">mercredi 5 mai 2027</b>, de 14&nbsp;h à 18&nbsp;h.</p>
+  <p class="rappel"><b id="reste">—</b></p>
+
+  <section>
+    <h2>Les TOEIC blancs à rendre</h2>
+    <p class="grey">Cinq tests d'entraînement sur Global&nbsp;Exam, avec une date limite chacun. Deux heures d'affilée, sans interruption, dans des conditions proches de l'examen. On peut les refaire, mais c'est la première note qui est gardée.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th scope="col">Test</th><th scope="col">Date limite</th><th scope="col" class="n">Reste</th></tr></thead>
+        <tbody id="blancs"></tbody>
+      </table>
+    </div>
+    <div class="encadre">
+      <p>La moyenne des cinq compte dans le contrôle continu, pour une note d'oral et une note d'écrit. Chaque test non fait retire deux points à l'oral et deux points à l'écrit.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mon programme d'ici l'épreuve</h2>
+    <p class="grey">Le nombre d'heures par semaine change selon les cours qui tombent. Je le règle ici, et le programme se recalcule.</p>
+    <div class="ctl">
+      <label for="minus">Heures par semaine</label>
+      <button id="minus" type="button" aria-label="Une heure de moins">&minus;</button>
+      <span id="hv" aria-live="polite">3 h</span>
+      <button id="plus" type="button" aria-label="Une heure de plus">+</button>
+    </div>
+    <p class="grey" id="budget"></p>
+    <div class="tw">
+      <table>
+        <thead><tr><th scope="col">Séance</th><th scope="col">Semaine</th><th scope="col">À travailler</th></tr></thead>
+        <tbody id="plan"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ce qu'il y a dans l'épreuve</h2>
+    <p>200 questions à choix multiple, en deux sections de 100. L'écoute dure environ 45 minutes, la lecture 75 minutes. Le score va de 10 à 990. En comptant l'administratif sur place, il faut prévoir à peu près deux heures et demie.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th scope="col">Partie</th><th scope="col">Ce que c'est</th><th scope="col" class="n">Questions</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Des photos à décrire</td><td class="n">6</td></tr>
+          <tr><td>2</td><td>Une question, trois réponses possibles</td><td class="n">25</td></tr>
+          <tr><td>3</td><td>Des conversations</td><td class="n">39</td></tr>
+          <tr><td>4</td><td>Des exposés courts</td><td class="n">30</td></tr>
+          <tr><td>5</td><td>Des phrases à compléter</td><td class="n">30</td></tr>
+          <tr><td>6</td><td>Des textes à compléter</td><td class="n">16</td></tr>
+          <tr><td>7</td><td>Des textes à lire et à comprendre</td><td class="n">54</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Où se joue le score</h3>
+    <p>Les parties 3 et 4 pèsent 69 des 100 questions d'écoute. La partie 7 pèse à elle seule 54 questions, plus du quart du test. Les parties 1 et 6 pèsent 22 questions à elles deux. L'ordre des priorités se lit dans ces chiffres.</p>
+  </section>
+
+  <section id="liens">
+    <h2>Les liens</h2>
+    <p class="grey">À compléter avec les adresses exactes&nbsp;: la plateforme d'entraînement, l'espace de la promotion et les documents envoyés par la professeure.</p>
+  </section>
+
+  <footer>
+    <p>Page personnelle. La date vient de l'emploi du temps de la promotion, qui était encore en cours de construction.</p>
+  </footer>
+
+</div>
+<script src="plan.js"></script>
+</body>
+</html>

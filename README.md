@@ -1,34 +1,25 @@
 # preparation-toeic
 
-A single page that shows how long is left before my TOEIC exam, the deadlines of the mock tests I have to hand in, and a revision plan that adapts to the hours I actually have in a given week.
+Two pages, no build step and no dependency.
 
-## What it shows
+**`index.html`** is the countdown. The time left before the exam, ticking every second: months, days, hours, minutes, seconds. The leading units disappear as they run out, so near the end only days, hours, minutes and seconds are left. A button leads to the second page.
 
-- The exam date, and a countdown in days that keeps running down to the second.
-- The five mock TOEIC deadlines, with the next one highlighted and the days left on each.
-- A week-by-week plan from today to the exam. The number of hours per week is set with two buttons and the plan recomputes; the choice is kept in the browser. Weeks that contain a mock test deadline are reserved for the two-hour test.
-- The structure of the Listening and Reading test: 200 questions in seven parts, and how they are distributed.
+**`preparation.html`** holds the rest: the deadlines of the five mock tests with the next one highlighted, a week-by-week revision plan whose number of hours per week can be changed with two buttons, and the structure of the Listening and Reading test.
 
 ## Running it
-
-Static files. No build step, no dependency, nothing loaded from outside the folder. Serve it and open the page:
 
     python3 -m http.server 8000
 
 ## Changing the date
 
-The exam date is the first line of `app.js`:
+The exam date is the first line of both `compte.js` and `plan.js`:
 
     var EXAM = new Date("2027-05-05T14:00:00+02:00");
 
-The mock test deadlines are the array just below it. Nothing else needs to change.
+The mock test deadlines are the array at the top of `plan.js`.
 
 ## Notes
 
-The exam date comes from the class timetable, which was still being built when this page was written, so it is worth checking again.
+The exam date comes from the class timetable, which was still being built when these pages were written, so it is worth checking again.
 
 The figures about the test format come from the official documentation of the test.
-
-## Fonts
-
-Source Serif 4 is bundled in `fonts/`, under the SIL Open Font License. See `fonts/OFL.txt`.
