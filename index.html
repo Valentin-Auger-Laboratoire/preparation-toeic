@@ -17,17 +17,19 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;text-align:center}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 14px;text-align:center;overflow-x:hidden}
 
 .top{font-size:17px;color:var(--grey);letter-spacing:.2px}
 .top b{color:var(--ink);font-weight:600}
 h1{font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--hot);margin-bottom:10px}
 
-.clock{display:flex;align-items:flex-start;justify-content:center;gap:0;margin:30px 0 6px;max-width:100%}
-.seg{display:flex;flex-direction:column;align-items:center;padding:0 clamp(4px,1.6vw,16px)}
+.clock{display:flex;align-items:baseline;justify-content:center;gap:0;margin:34px 0 4px;max-width:100%}
+.seg{display:flex;align-items:baseline;padding:0 clamp(4px,1.6vw,14px)}
 .num{font-size:clamp(50px,15.5vw,132px);line-height:.94;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
-.lab{font-size:clamp(10px,2.4vw,15px);letter-spacing:1.6px;text-transform:uppercase;color:var(--grey);margin-top:10px}
-.sep{font-size:clamp(38px,11vw,96px);line-height:1.1;font-weight:800;color:var(--faint);padding-top:2px}
+.u{font-size:clamp(14px,3.4vw,30px);font-weight:700;color:var(--grey);margin-left:2px;align-self:flex-start;letter-spacing:0}
+.seg.last .u{color:var(--hot)}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sep{font-size:clamp(38px,11vw,96px);line-height:.94;font-weight:800;color:var(--faint)}
 .seg.last .num{color:var(--hot)}
 
 .sous{font-size:16px;color:var(--grey);margin-top:22px}
@@ -35,25 +37,27 @@ h1{font-size:15px;font-weight:600;letter-spacing:3px;text-transform:uppercase;co
 .go:hover{background:var(--ink);color:var(--bg)}
 .go:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 .bas{margin-top:30px;font-size:13px;color:var(--grey);max-width:420px;line-height:1.6}
-.lab .court{display:none}
+.boutons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.go{margin-top:0}
 @media (max-width:560px){
-  .num{font-size:clamp(34px,11.2vw,56px)}
-  .sep{font-size:clamp(26px,8vw,40px)}
-  .seg{padding:0 clamp(3px,1vw,8px)}
-  .lab{letter-spacing:.8px;font-size:11px}
-  .lab .long{display:none}
-  .lab .court{display:inline}
+  .num{font-size:clamp(32px,10.8vw,56px)}
+  .sep{font-size:clamp(22px,7vw,36px)}
+  .seg{padding:0 clamp(1px,.5vw,5px)}
+  .u{font-size:clamp(10px,2.5vw,15px)}
 }
 </style>
 </head>
 <body>
-  <h1>TOEIC</h1>
-  <p class="top">Épreuve le <b id="date">mercredi 5 mai 2027</b>, de 14&nbsp;h à 18&nbsp;h.</p>
+  <h1>Compte à rebours du TOEIC</h1>
+  <p class="top">Épreuve du <b id="date">mercredi 5 mai 2027</b>, de 14&nbsp;h à 18&nbsp;h.</p>
 
   <div class="clock" id="clock" role="timer" aria-live="off" aria-label="Temps restant avant l'épreuve"></div>
   <p class="sous" id="sous"></p>
 
-  <a class="go" href="preparation.html">Ce qu'il me reste à faire</a>
+  <p class="boutons">
+    <a class="go" href="preparation.html">Programme</a>
+    <a class="go" href="ressources.html">Ressources</a>
+  </p>
 
   <p class="bas">La date vient de l'emploi du temps de la promotion, qui était encore en cours de construction.</p>
 

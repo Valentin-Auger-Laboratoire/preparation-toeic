@@ -34,7 +34,7 @@ function dessine() {
   var sous = document.getElementById("sous");
 
   if (EXAM - now <= 0) {
-    el.innerHTML = '<div class="seg last"><span class="num">0</span><span class="lab">c\u0027est passé</span></div>';
+    el.innerHTML = '<div class="seg last"><span class="num">0</span><span class="u">j</span></div>';
     sous.textContent = "L'épreuve a eu lieu.";
     return;
   }
@@ -43,11 +43,11 @@ function dessine() {
 
   /* Les unités de tête disparaissent quand elles tombent à zéro. */
   var unites = [
-    { v: t.mois, un: "mois", pl: "mois", c: "mois" },
-    { v: t.jours, un: "jour", pl: "jours", c: "j" },
-    { v: t.heures, un: "heure", pl: "heures", c: "h" },
-    { v: t.minutes, un: "minute", pl: "minutes", c: "min" },
-    { v: t.secondes, un: "seconde", pl: "secondes", c: "sec" }
+    { v: t.mois, u: "mois", nom: "mois" },
+    { v: t.jours, u: "j", nom: "jours" },
+    { v: t.heures, u: "h", nom: "heures" },
+    { v: t.minutes, u: "min", nom: "minutes" },
+    { v: t.secondes, u: "s", nom: "secondes" }
   ];
   while (unites.length > 2 && unites[0].v === 0) unites.shift();
 
@@ -58,8 +58,8 @@ function dessine() {
     if (i > 0) html += '<span class="sep">:</span>';
     html += '<div class="seg' + (dernier ? " last" : "") + '">'
          + '<span class="num">' + (i === 0 ? u.v : deuxChiffres(u.v)) + "</span>"
-         + '<span class="lab"><span class="long">' + (u.v >= 2 ? u.pl : u.un)
-         + '</span><span class="court">' + u.c + "</span></span></div>";
+         + '<span class="u">' + u.u + "</span>"
+         + '<span class="lu">' + u.nom + "</span></div>";
   }
   el.innerHTML = html;
 
