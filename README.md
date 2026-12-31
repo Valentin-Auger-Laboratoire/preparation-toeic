@@ -23,3 +23,7 @@ The mock test deadlines are the array at the top of `plan.js`.
 The exam date comes from the class timetable, which was still being built when these pages were written, so it is worth checking again.
 
 The figures about the test format come from the official documentation of the test.
+
+## Opening it without a server
+
+Download the repository as a ZIP, unzip it, and double-click `index.html`. Everything works offline: the three pages, the ticking clock and the plan. No install, no build, no server.
